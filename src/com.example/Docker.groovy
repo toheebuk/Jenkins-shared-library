@@ -3,17 +3,28 @@ package com.example
 
 
 class Docker  implement serializable {
+
+
+
+
+
+
     def script
 
-    Docker (script)
+    Docker (script) {
     this.script = script
-
+    
 
 def buildDockerImage (String imageName) {
+
+
     script.echo "building the docker image..."
-    script.withCredentials([usernamePassword(credentialsId: 'docker-credentials', passwordVariable: 'PASSWORD', usernameVariable: 'USERNAME')]) {
+    script.withCredentials([usernamePassword(credentialsId: 'docker-credentials', passwordVariable: 'PASSWORD', usernameVariable: 'USERNAME')]) 
         script.sh "docker build -t $imageName ."
-        script.sh 'echo $PASSWORD |  docker login -u $USERNAME --password-stdin'
+        script.sh "echo '${script.PASSWORD}'|  docker login -u '${script.USERNAME}' --password-stdin"
         script.sh "docker push $imageName"
 }
 }
+}
+
+    
