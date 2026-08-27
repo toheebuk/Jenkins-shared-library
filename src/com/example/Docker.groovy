@@ -9,7 +9,7 @@ def script
     this.script = script
     
 
-def buildDockerImage (String imageName) {
+def buildDockerImage(String imageName) {
 
 
     script.echo "building the docker image..."
