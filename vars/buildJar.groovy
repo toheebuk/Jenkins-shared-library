@@ -2,6 +2,6 @@
 package vars
 
 def call() {
- echo 'building the application...'
+    echo 'building the application $GIT_BRANCH'
     sh 'mvn package'
 }
