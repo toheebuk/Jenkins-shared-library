@@ -1,5 +1,5 @@
 #!/bin/bash/env groov
-def call(string imageName) {
+def call(String imageName) {
     echo "building the docker image..."
     withCredentials([usernamePassword(credentialsId: 'docker-credentials', passwordVariable: 'PASSWORD', usernameVariable: 'USERNAME')]) {
         sh "docker build -t $imageName."
