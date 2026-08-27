@@ -1,15 +1,9 @@
 #!/bin/bash/env groovy
 package com.example
 
-
 class Docker  implement serializable {
 
-
-
-
-
-
-    def script
+def script
 
     Docker (script) {
     this.script = script
@@ -26,5 +20,3 @@ def buildDockerImage (String imageName) {
 }
 }
 }
-
-    
