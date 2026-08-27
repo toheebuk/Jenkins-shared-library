@@ -1,7 +1,7 @@
 #!/bin/bash/env groovy
 package com.example
 
-class Docker  implement serializable {
+class Docker  implements Serializable {
 
 def script
 
