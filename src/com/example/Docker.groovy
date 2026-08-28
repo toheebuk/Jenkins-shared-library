@@ -7,7 +7,7 @@ def script
 
     Docker (script) {
     this.script = script
-    
+    } 
 
 def buildDockerImage(String imageName) {
 
@@ -19,4 +19,4 @@ def buildDockerImage(String imageName) {
         script.sh "docker push $imageName"
 }
 }
-}
+
