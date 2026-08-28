@@ -1,5 +1,4 @@
 
-#!/bin/bash/env groovy
 
 import com.example.Docker
 
