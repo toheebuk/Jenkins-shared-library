@@ -10,13 +10,17 @@ def script
     } 
 
 def buildDockerImage(String imageName) {
-
-
     script.echo "building the docker image..."
-    script.withCredentials([script.usernamePassword(credentialsId: 'docker-credentials', passwordVariable: 'PASSWORD', usernameVariable: 'USERNAME')]) {
-        script.sh "docker build -t $imageName ."
-        script.sh 'echo "$PASSWORD" | docker login -u "$USERNAME" --password-stdin'
+    script.sh "docker build -t $imageName ."
+}
+ 
+ def dockerLogin() {
+ script.withCredentials([script.usernamePassword(credentialsId: 'docker-credentials', passwordVariable: 'PASSWORD', usernameVariable: 'USERNAME')]) {
+    script.sh 'echo "$PASSWORD" | docker login -u "$USERNAME" --password-stdin'
+ }
+ }
+   
+        
+        def dockerPush(String imageName){
         script.sh "docker push $imageName"
     }
-}
-}
