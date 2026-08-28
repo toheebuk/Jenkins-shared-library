@@ -24,3 +24,4 @@ def buildDockerImage(String imageName) {
         def dockerPush(String imageName){
         script.sh "docker push $imageName"
     }
+}
